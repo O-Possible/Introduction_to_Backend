@@ -12,6 +12,7 @@ const userSchema = new Schema(
             minLength: 3,
             maxLength: 30
         },
+        
         email:{
             type: String,
             required: true,
@@ -19,17 +20,25 @@ const userSchema = new Schema(
             trim: true,
             lowerCase: true,
         },  
+      
         password:{
             type: String,
             required: true, 
             minLength: 6,   
             maxLength: 255
         },
+
         loggedIn:{
+            type: Boolean,
+            default: false
+        },
+
+        isVerified: {
             type: Boolean,
             default: false
         }
     },
+
     {
         timestamps: true
     }
